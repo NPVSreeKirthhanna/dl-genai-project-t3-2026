@@ -3,7 +3,12 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-import streamlit as st
+try:
+    import streamlit as st
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        "Streamlit is required to run this app. Install it with: python -m pip install streamlit"
+    ) from exc
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
